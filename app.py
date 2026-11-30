@@ -1,25 +1,17 @@
 import streamlit as st
-import streamlit.components.v1 as components
 import cv2
 import numpy as np
 import tempfile
 from ultralytics import YOLO
 
 st.set_page_config(page_title="CROWN VOLLEY AI", layout="wide")
+
+bg_html = '<div style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;overflow:hidden;pointer-events:none;opacity:0.35;"><iframe style="width:100vw;height:56.25vw;min-height:100vh;min-width:177.77vh;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);" src="https://youtube.com" frameborder="0" allow="autoplay"></iframe></div>'
+css = '<style>.stApp{background:rgba(9,13,22,0.65)!important}.block-container{background:rgba(15,23,42,0.78);backdrop-filter:blur(8px);border-radius:18px;padding:24px;margin-top:20px;border:1px solid rgba(251,191,36,0.3)}.stButton>button{background:#f59e0b;color:#000;font-weight:900;border-radius:10px;width:100%;padding:12px}</style>'
+st.markdown(bg_html + css, unsafe_allow_html=True)
+
 st.title("CROWN VOLLEY AI")
 st.caption("AUTO SLOW-MO | WINKEL-TRACKING | HD-BOOST | PRO-COACH")
-
-# Verifizierte Pro-Videos (Grebennikov, Nishida, Nikolov) laufen automatisch im Showcase
-c1, c2, c3 = st.columns(3)
-with c1:
-    st.markdown("*Jenia Grebennikov (Libero)*")
-    components.iframe("https://youtube.com", height=180)
-with c2:
-    st.markdown("*Yuji Nishida (Slow-Mo Spike)*")
-    components.iframe("https://youtube.com", height=180)
-with c3:
-    st.markdown("*Simeon Nikolov (Setter)*")
-    components.iframe("https://youtube.com", height=180)
 
 @st.cache_resource
 def lade_modell():
@@ -43,14 +35,15 @@ def hd_boost(bild):
 def overlay(bild, kp):
     if len(kp) < 16:
         return bild
-    kw = winkel(kp[11], kp[13], kp[15]) if kp[13][0] > 0 else 180
-    aw = winkel(kp[5], kp[7], kp[9]) if kp[7][0] > 0 else 180
-    if kp[13][0] > 0:
-        cv2.putText(bild, "Knie: " + str(int(kw)), (int(kp[13][0]), int(kp[13][1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
-    if kp[7][0] > 0:
-        cv2.putText(bild, "Arm: " + str(int(aw)), (int(kp[7][0]), int(kp[7][1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 0, 255), 2)
+    kw = winkel(kp, kp, kp) if kp > 0 else 180
+    aw = winkel(kp, kp, kp) if kp > 0 else 180
+    if kp > 0:
+        cv2.putText(bild, "Knie: " + str(int(kw)), (int(kp), int(kp)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+    if kp > 0:
+        cv2.putText(bild, "Arm: " + str(int(aw)), (int(kp), int(kp)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 0, 255), 2)
     return bild
-    pos = st.selectbox("Position:", ["Libero (Grebennikov)", "Diagonal/Aussen (Nishida)", "Zuspiel (Nikolov)", "Mittelblock"])
+    [20:06, 11/30/2026] Ahmed: @st.c…
+[20:06, 11/30/2026] Ahmed: pos = st.selectbox("Position:", ["Libero (Grebennikov)", "Diagonal/Aussen (Nishida)", "Zuspiel (Nikolov)", "Mittelblock"])
 nr_txt = st.text_input("Trikotnummer:", value="12")
 quali_on = st.checkbox("HD-Qualitaet hochdrehen", value=True)
 slowmo_on = st.checkbox("Auto Slow-Mo + Winkel", value=True)
