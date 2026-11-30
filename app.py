@@ -6,12 +6,21 @@ from ultralytics import YOLO
 
 st.set_page_config(page_title="CROWN VOLLEY AI", layout="wide")
 
-bg_html = '<div style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;overflow:hidden;pointer-events:none;opacity:0.35;"><iframe style="width:100vw;height:56.25vw;min-height:100vh;min-width:177.77vh;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);" src="https://youtube.com" frameborder="0" allow="autoplay"></iframe></div>'
-css = '<style>.stApp{background:rgba(9,13,22,0.65)!important}.block-container{background:rgba(15,23,42,0.78);backdrop-filter:blur(8px);border-radius:18px;padding:24px;margin-top:20px;border:1px solid rgba(251,191,36,0.3)}.stButton>button{background:#f59e0b;color:#000;font-weight:900;border-radius:10px;width:100%;padding:12px}</style>'
-st.markdown(bg_html + css, unsafe_allow_html=True)
+bg = '<video autoplay muted loop playsinline style="position:fixed;right:0;bottom:0;min-width:100%;min-height:100%;z-index:-1;object-fit:cover;opacity:0.35;"><source src="https://mixkit.co" type="video/mp4"></video>'
+css = '<style>.stApp{background:rgba(9,13,22,0.55)!important}.block-container{background:rgba(15,23,42,0.75);backdrop-filter:blur(8px);border-radius:18px;padding:24px;margin-top:16px;border:1px solid rgba(251,191,36,0.35)}.stButton>button{background:#f59e0b;color:#000;font-weight:900;border-radius:10px;width:100%;padding:12px}</style>'
+st.markdown(bg + css, unsafe_allow_html=True)
 
 st.title("CROWN VOLLEY AI")
 st.caption("AUTO SLOW-MO | WINKEL-TRACKING | HD-BOOST | PRO-COACH")
+
+with st.expander("🔥 Pro-Referenz Videos ansehen (Nishida, Grebennikov, Nikolov)"):
+    c1, c2, c3 = st.columns(3)
+    c1.caption("Jenia Grebennikov (Defense)")
+    c1.video("https://www.youtube.com/watch?v=qE7nOuHoO6k")
+    c2.caption("Yuji Nishida (Monster Spikes)")
+    c2.video("https://www.youtube.com/watch?v=LCn0e3wwyNI")
+    c3.caption("Simeon Nikolov (Best Plays)")
+    c3.video("https://www.youtube.com/watch?v=7_usyvONKRs")
 
 @st.cache_resource
 def lade_modell():
