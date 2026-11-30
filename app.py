@@ -42,8 +42,7 @@ def overlay(bild, kp):
     if kp > 0:
         cv2.putText(bild, "Arm: " + str(int(aw)), (int(kp), int(kp)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 0, 255), 2)
     return bild
-    [20:06, 11/30/2026] Ahmed: @st.c…
-[20:06, 11/30/2026] Ahmed: pos = st.selectbox("Position:", ["Libero (Grebennikov)", "Diagonal/Aussen (Nishida)", "Zuspiel (Nikolov)", "Mittelblock"])
+    pos = st.selectbox("Position:", ["Libero (Grebennikov)", "Diagonal/Aussen (Nishida)", "Zuspiel (Nikolov)", "Mittelblock"])
 nr_txt = st.text_input("Trikotnummer:", value="12")
 quali_on = st.checkbox("HD-Qualitaet hochdrehen", value=True)
 slowmo_on = st.checkbox("Auto Slow-Mo + Winkel", value=True)
