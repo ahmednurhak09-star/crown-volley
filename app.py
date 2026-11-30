@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import cv2
 import numpy as np
 import tempfile
@@ -6,21 +7,14 @@ from ultralytics import YOLO
 
 st.set_page_config(page_title="CROWN VOLLEY AI", layout="wide")
 
-bg = '<video autoplay muted loop playsinline style="position:fixed;right:0;bottom:0;min-width:100%;min-height:100%;z-index:-1;object-fit:cover;opacity:0.35;"><source src="https://mixkit.co" type="video/mp4"></video>'
-css = '<style>.stApp{background:rgba(9,13,22,0.55)!important}.block-container{background:rgba(15,23,42,0.75);backdrop-filter:blur(8px);border-radius:18px;padding:24px;margin-top:16px;border:1px solid rgba(251,191,36,0.35)}.stButton>button{background:#f59e0b;color:#000;font-weight:900;border-radius:10px;width:100%;padding:12px}</style>'
-st.markdown(bg + css, unsafe_allow_html=True)
+css = '<style>.stApp{background:rgba(9,13,22,0.55)!important}.block-container{background:rgba(15,23,42,0.75);backdrop-filter:blur(8px);border-radius:18px;padding:24px;margin-top:16px;border:1px solid rgba(251,191,36,0.35)}.stButton>button{background:#f59e0b;color:#000;font-weight:900;border-radius:10px;width:100%;padding:12px}iframe[title="streamlit_components_v1.html"]{position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;opacity:0.42!important}</style>'
+st.markdown(css, unsafe_allow_html=True)
+
+bg_player = '<div style="position:fixed;inset:0;overflow:hidden;background:#090d16;"><iframe style="position:absolute;top:50%;left:50%;width:177.77vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;" src="https://youtube-nocookie.com" allow="autoplay; encrypted-media"></iframe></div>'
+components.html(bg_player, height=0)
 
 st.title("CROWN VOLLEY AI")
 st.caption("AUTO SLOW-MO | WINKEL-TRACKING | HD-BOOST | PRO-COACH")
-
-with st.expander("🔥 Pro-Referenz Videos ansehen (Nishida, Grebennikov, Nikolov)"):
-    c1, c2, c3 = st.columns(3)
-    c1.caption("Jenia Grebennikov (Defense)")
-    c1.video("https://www.youtube.com/watch?v=qE7nOuHoO6k")
-    c2.caption("Yuji Nishida (Monster Spikes)")
-    c2.video("https://www.youtube.com/watch?v=LCn0e3wwyNI")
-    c3.caption("Simeon Nikolov (Best Plays)")
-    c3.video("https://www.youtube.com/watch?v=7_usyvONKRs")
 
 @st.cache_resource
 def lade_modell():
