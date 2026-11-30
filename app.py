@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import cv2
 import numpy as np
 import tempfile
@@ -6,15 +7,19 @@ from ultralytics import YOLO
 
 st.set_page_config(page_title="CROWN VOLLEY AI", layout="wide")
 st.title("CROWN VOLLEY AI")
-st.subheader("Auto Slow-Mo | Winkel-Tracking | HD-Boost | Pro-Coach")
+st.caption("AUTO SLOW-MO | WINKEL-TRACKING | HD-BOOST | PRO-COACH")
 
-v1, v2, v3 = st.columns(3)
-v1.caption("Jenia Grebennikov (Libero)")
-v1.video("https://youtube.com")
-v2.caption("Yuji Nishida (Slow-Mo Spike)")
-v2.video("https://youtube.com")
-v3.caption("Simeon Nikolov (Setter)")
-v3.video("https://youtube.com")
+# Verifizierte Pro-Videos (Grebennikov, Nishida, Nikolov) laufen automatisch im Showcase
+c1, c2, c3 = st.columns(3)
+with c1:
+    st.markdown("*Jenia Grebennikov (Libero)*")
+    components.iframe("https://youtube.com", height=180)
+with c2:
+    st.markdown("*Yuji Nishida (Slow-Mo Spike)*")
+    components.iframe("https://youtube.com", height=180)
+with c3:
+    st.markdown("*Simeon Nikolov (Setter)*")
+    components.iframe("https://youtube.com", height=180)
 
 @st.cache_resource
 def lade_modell():
@@ -38,15 +43,13 @@ def hd_boost(bild):
 def overlay(bild, kp):
     if len(kp) < 16:
         return bild
-    kw = winkel(kp[11], kp[13], kp[15]) if kp[15][0] > 0 else 180
-    aw = winkel(kp[5], kp[7], kp[9]) if kp[9][0] > 0 else 180
-    if kp[15][0] > 0:
+    kw = winkel(kp[11], kp[13], kp[15]) if kp[13][0] > 0 else 180
+    aw = winkel(kp[5], kp[7], kp[9]) if kp[7][0] > 0 else 180
+    if kp[13][0] > 0:
         cv2.putText(bild, "Knie: " + str(int(kw)), (int(kp[13][0]), int(kp[13][1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
-    if kp[9][0] > 0:
+    if kp[7][0] > 0:
         cv2.putText(bild, "Arm: " + str(int(aw)), (int(kp[7][0]), int(kp[7][1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 0, 255), 2)
-    return bild
-
-pos = st.selectbox("Position:", ["Libero (Grebennikov)", "Diagonal/Aussen (Nishida)", "Zuspiel (Nikolov)", "Mittelblock"])
+    return bildpos = st.selectbox("Position:", ["Libero (Grebennikov)", "Diagonal/Aussen (Nishida)", "Zuspiel (Nikolov)", "Mittelblock"])
 nr_txt = st.text_input("Trikotnummer:", value="12")
 quali_on = st.checkbox("HD-Qualitaet hochdrehen", value=True)
 slowmo_on = st.checkbox("Auto Slow-Mo + Winkel", value=True)
@@ -110,8 +113,8 @@ if upload is not None:
                         for b, tid, kp in zip(boxes, ids, kps):
                             if tid != zid or len(kp) < 16:
                                 continue
-                            kw = winkel(kp[11], kp[13], kp[15]) if kp[15][0] > 0 else 180
-                            aw = winkel(kp[5], kp[7], kp[9]) if kp[9][0] > 0 else 180
+                            kw = winkel(kp[11], kp[13], kp[15]) if kp[13][0] > 0 else 180
+                            aw = winkel(kp[5], kp[7], kp[9]) if kp[7][0] > 0 else 180
                             tp = np.hypot(kp[11][0]-lh[0], kp[11][1]-lh[1]) if (kp[11][0] > 0 and lh) else 0
                             if kp[11][0] > 0:
                                 lh = (kp[11][0], kp[11][1])
@@ -149,4 +152,3 @@ if upload is not None:
                     st.success("Highlight #" + str(i+1) + " fertig!")
                     with open(outp, "rb") as vf:
                         st.download_button("Highlight #" + str(i+1) + " laden", vf.read(), "Highlight_" + str(i+1) + ".mp4", "video/mp4", key="d" + str(i))
-
